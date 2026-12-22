@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking Games: Holiday Game Plan</title>
+
+
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: #f8f5ef; color: #1a1610; }
+  .kpi-card { background: white; border: 1px solid #e8e0d2; border-radius: 10px;
+              padding: 1.5rem; }
+  .kpi-value { font-size: 2.25rem; font-weight: 700; color: #c97b2a; }
+  .kpi-label { font-size: 0.85rem; color: #6b6258; text-transform: uppercase;
+               letter-spacing: 0.05em; margin-top: 0.25rem; }
+  .chart-card { background: white; border: 1px solid #e8e0d2; border-radius: 10px;
+                padding: 1.5rem; }
+  /* Fixed-height box so Chart.js has a stable container to fill.
+     Without it, responsive charts resize their parent, which resizes the
+     chart again — and the page grows forever. */
+  .chart-box { position: relative; height: 320px; }
+  table.leaderboard { width: 100%; border-collapse: collapse; }
+  table.leaderboard th { text-align: left; padding: 0.75rem; background: #f0ebe0;
+                         font-size: 0.85rem; text-transform: uppercase;
+                         letter-spacing: 0.05em; color: #6b6258; }
+  table.leaderboard td { padding: 0.75rem; border-top: 1px solid #f0ebe0; }
+  .findings { background: #fef8ec; border-left: 4px solid #c97b2a; padding: 1.5rem;
+              border-radius: 0 8px 8px 0; }
+</style>
+</head>
+<body class="px-6 py-10 max-w-7xl mx-auto">
+
+
+<header class="mb-10">
+  <h1 class="text-4xl font-bold">Breaking Games: Holiday Game Plan</h1>
+  <p class="text-gray-600 mt-2">
+    Prepared by: <strong>Juan Martin Gonzalez Buzzi</strong>
+    &nbsp;|&nbsp;
+    Date: <strong>December 20, 2026</strong>
+  </p>
+</header>
+
+
+<section class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-10">
+
+  <div class="kpi-card">
+    <!-- KPI 1: Total Revenue -->
+    <div class="kpi-value">$61,085</div>
+    <div class="kpi-label">Total Revenue (Jan to Jul)</div>
+  </div>
+
+  <div class="kpi-card">
+    <!-- KPI 2: Units Sold -->
+    <div class="kpi-value">1,972</div>
+    <div class="kpi-label">Units Sold</div>
+  </div>
+
+  <div class="kpi-card">
+    <!-- KPI 3: Meta Spend -->
+    <div class="kpi-value">$37,201</div>
+    <div class="kpi-label">Meta Ad Spend</div>
+  </div>
+
+  <div class="kpi-card">
+    <!-- KPI 4: Adjusted Cart Abandonment Rate (July 2025 clean carts vs July orders;
+         the naive mismatched-window math says ~91%) -->
+    <div class="kpi-value">51%</div>
+    <div class="kpi-label">Cart Abandonment (Adjusted)</div>
+  </div>
+
+  <div class="kpi-card">
+    <!-- KPI 5 (custom): Meta spend / checkout sessions from Paid Social (Meta) traffic -->
+    <div class="kpi-value">$329</div>
+    <div class="kpi-label">&#9733; Meta Cost per Checkout Session</div>
+  </div>
+
+</section>
+
+
+<section class="bg-white rounded-lg border border-gray-200 p-6 mb-10">
+  
+  <h2 class="text-xl font-bold mb-4">Top 10 Products by Revenue</h2>
+  <table class="leaderboard">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Product</th>
+        <th>Revenue</th>
+        <th>Units</th>
+        <th>AOV</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Dwellings of Eldervale 2nd Edition: Standard</td><td>$13,323.56</td><td>129</td><td>$103.28</td></tr>
+      <tr><td>2</td><td>Dwellings of Eldervale - LEGENDARY Upgrade Kit</td><td>$12,514.05</td><td>175</td><td>$71.51</td></tr>
+      <tr><td>3</td><td>Dwellings of Eldervale - DELUXE Upgrade Kit</td><td>$5,014.81</td><td>89</td><td>$56.35</td></tr>
+      <tr><td>4</td><td>We're Doomed!</td><td>$3,810.47</td><td>104</td><td>$36.64</td></tr>
+      <tr><td>5</td><td>Dwellings of Eldervale - Wooden Upgrade Treasure and Trove Tokens</td><td>$2,586.22</td><td>127</td><td>$20.36</td></tr>
+      <tr><td>6</td><td>The Big Box of Magic</td><td>$1,920.14</td><td>46</td><td>$41.74</td></tr>
+      <tr><td>7</td><td>Dwellings of Eldervale - Exclusive Game Mat</td><td>$1,874.13</td><td>28</td><td>$66.93</td></tr>
+      <tr><td>8</td><td>MIXTAPE</td><td>$1,733.39</td><td>83</td><td>$20.88</td></tr>
+      <tr><td>9</td><td>Dwellings of Eldervale - Minotaur Mercenary Mini Expansion</td><td>$1,370.38</td><td>135</td><td>$10.15</td></tr>
+      <tr><td>10</td><td>Dwellings of Eldervale - Shapeshifter Mercenary Mini Expansion</td><td>$1,361.17</td><td>134</td><td>$10.16</td></tr>
+    </tbody>
+  </table>
+</section>
+
+
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-10">
+
+  <div class="chart-card">
+    <h2 class="text-xl font-bold mb-4">Revenue Distribution (Top 5 vs Rest)</h2>
+    <div class="chart-box"><canvas id="revenueDistChart"></canvas></div>
+  </div>
+
+  <div class="chart-card">
+    <h2 class="text-xl font-bold mb-4">Traffic by Channel</h2>
+    <div class="chart-box"><canvas id="channelChart"></canvas></div>
+  </div>
+
+</section>
+
+
+<section class="findings mb-10">
+  <h2 class="text-xl font-bold mb-3">Key Findings</h2>
+  <p class="mb-2">
+    Dwellings of Eldervale makes 65% of all revenue ($39.8K of $61.1K) and the top 10 products make 74.5%.
+  </p>
+  <p class="mb-2">
+    Organic search converts at 0.48% of pageviews, almost 4x Meta traffic at 0.12%. Each Meta checkout session cost about $329.
+  </p>
+  <p>
+    Real cart abandonment is about 51%, not 91%. The 91% compared nine years of carts with one month of orders and counted 28 bot carts.
+  </p>
+</section>
+
+
+<section class="bg-white rounded-lg border border-gray-200 p-6 mb-10">
+  <h2 class="text-xl font-bold mb-4">Recommendations</h2>
+  <ol class="list-decimal pl-6 space-y-2">
+    <li>Print heavy on the top 10 products by revenue, print light on ranks 11 to 15 and skip Swear Jar, Measurement Toolbox and Sparkle*Kitty Princess Party Pack.</li>
+    <li>Pause DA | Sales ($12.9K with no results) and DA | Reach | Retargeting ($1.6K). Move the $14.5K to Google Search, add to cart retargeting, BoardGameGeek and email.</li>
+    <li>Turn on abandoned cart emails since 78% of abandoned carts opted into marketing. Add a free shipping threshold since 37% of them had shipping of 30% or more of the subtotal.</li>
+  </ol>
+</section>
+
+<footer class="text-center text-sm text-gray-500 pt-6 border-t border-gray-200">
+  Built with the Breaking Games E-Commerce Analytics &amp; Database Design Externship.
+</footer>
+
+
+<script>
+
+// Revenue distribution chart (pie/doughnut)
+new Chart(document.getElementById('revenueDistChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Top 5 Products', 'Rest of Catalog'],
+    datasets: [{
+      data: [37249.11, 23836.22],
+      backgroundColor: ['#c97b2a', '#d4c9b8'],
+    }]
+  },
+  options: {
+    plugins: { legend: { position: 'bottom' } },
+    responsive: true,
+    maintainAspectRatio: false,
+  }
+});
+
+// Channel chart (bar)
+new Chart(document.getElementById('channelChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Direct', 'Paid Social (Meta)', 'Organic Search', 'Community/Referral', 'Email', 'Paid Display (Google)'],
+    datasets: [{
+      label: 'Pageviews',
+      data: [153759, 90978, 80401, 4533, 1884, 1167],
+      backgroundColor: '#2a8a6a',
+    }]
+  },
+  options: {
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true } },
+    responsive: true,
+    maintainAspectRatio: false,
+  }
+});
+
+</script>
+
+</body>
+</html>
